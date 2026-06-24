@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal — The Earning Empire</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+      --bg-primary: #050508;
+      --bg-secondary: #0b0b0f;
+      --bg-card: rgba(255, 255, 255, 0.02);
+      --bg-card-hover: rgba(255, 255, 255, 0.04);
+      --border-color: rgba(255, 255, 255, 0.06);
+      --border-color-hover: rgba(255, 255, 255, 0.12);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      
+      --gold-primary: #d4af37;
+      --gold-light: #f3d078;
+      --gold-dark: #aa7c11;
+      --gold-gradient: linear-gradient(135deg, #f3d078 0%, #d4af37 40%, #c59f37 70%, #997522 100%);
+      --gold-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+      
+      --red-primary: #ef4444;
+      --red-light: #f87171;
+      --red-dark: #b91c1c;
+      --red-gradient: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #991b1b 100%);
+      --red-glow: 0 0 20px rgba(239, 68, 68, 0.15);
+      
+      --glass-blur: blur(16px);
+      --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.6);
+      
+      --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+  }
+
+  /* Reset & Base Styles */
+  *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+  }
+
+  html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+  }
+
+  body {
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      background: var(--bg-primary);
+      min-height: 100vh;
+      padding-bottom: 120px;
+  }
+
+  a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-fast);
+  }
+
+  /* Background glowing orbs */
+  .glow-orb {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.1;
+      mix-blend-mode: screen;
+  }
+
+  .orb-gold-1 {
+      top: -200px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, rgba(0,0,0,0) 70%);
+  }
+
+  .orb-red-1 {
+      top: 400px;
+      left: -200px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, rgba(0,0,0,0) 70%);
+  }
+
+  .orb-gold-2 {
+      bottom: 0px;
+      right: -200px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(0,0,0,0) 70%);
+  }
+
+  /* Navigation Bar */
+  .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 5, 8, 0.75);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition-smooth);
+  }
+
+  .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+
+  .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+  }
+
+  .logo-icon {
+      font-size: 1.4rem;
+  }
+
+  .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+  }
+
+  .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+  }
+
+  .nav-links a:hover {
+      color: var(--text-primary);
+  }
+
+  .nav-cta {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: var(--transition-fast);
+  }
+
+  .nav-links a.nav-cta:hover {
+      background: var(--gold-gradient);
+      color: #000;
+      border-color: transparent;
+      box-shadow: var(--gold-glow);
+  }
+
+  /* Container */
+  .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+  }
+
+  .text-center {
+      text-align: center;
+  }
+
+  /* Legal Hero */
+  .legal-hero {
+      padding-top: 10rem;
+      padding-bottom: 3.5rem;
+      position: relative;
+  }
+
+  .section-tag {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+      display: inline-block;
+      font-weight: 600;
+  }
+
+  .hero-title {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+  }
+
+  .gold-gradient {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+  }
+
+  .hero-subtitle {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+  }
+
+  /* Segment Control (Tabs) */
+  .legal-tabs-container {
+      margin-bottom: 3rem;
+  }
+
+  .legal-tabs {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      padding: 6px;
+      border-radius: 14px;
+      display: flex;
+      gap: 4px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      overflow-x: auto;
+  }
+
+  .tab-btn {
+      flex: 1;
+      padding: 14px 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-fast);
+  }
+
+  .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
+  }
+
+  .tab-btn.active {
+      color: #000;
+      background: var(--gold-gradient);
+      box-shadow: var(--gold-glow);
+  }
+
+  /* Page / Content Area */
+  .page {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+  }
+
+  .page.active {
+      display: block;
+  }
+
+  @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Glass Card Styling */
+  .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-premium);
+      position: relative;
+      overflow: hidden;
+  }
+
+  .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+      z-index: 1;
+  }
+
+  /* Typography within Legal Page */
+  .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+  }
+
+  .page h1 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+  }
+
+  .updated {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+  }
+
+  .divider {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 2.5rem 0;
+  }
+
+  .section {
+      margin-bottom: 3rem;
+  }
+
+  .section:last-child {
+      margin-bottom: 0;
+  }
+
+  .page h2 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+  }
+
+  .page p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+  }
+
+  .page p:last-child {
+      margin-bottom: 0;
+  }
+
+  .page ul {
+      margin: 0 0 1.25rem 1.5rem;
+  }
+
+  .page ul li {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+  }
+
+  .page strong {
+      color: var(--text-primary);
+      font-weight: 600;
+  }
+
+  /* Highlights & Warnings */
+  .highlight {
+      background: rgba(212, 175, 55, 0.03);
+      border-left: 3px solid var(--gold-primary);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 12px 12px 0;
+  }
+
+  .highlight p {
+      margin: 0;
+      color: var(--gold-light);
+  }
+
+  .warning {
+      background: rgba(239, 68, 68, 0.03);
+      border-left: 3px solid var(--red-primary);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 12px 12px 0;
+  }
+
+  .warning p {
+      margin: 0;
+      color: var(--red-light);
+      font-size: 0.95rem;
+  }
+
+  /* Contact Grid */
+  .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 2.5rem 0;
+  }
+
+  .contact-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: var(--transition-fast);
+  }
+
+  .contact-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-color-hover);
+  }
+
+  .contact-card .label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+  }
+
+  .contact-card .value {
+      font-size: 1rem;
+      color: var(--text-primary);
+      font-weight: 500;
+      word-break: break-all;
+  }
+
+  .contact-card .value a {
+      color: var(--gold-light);
+  }
+
+  .contact-card .value a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+      .legal-hero {
+          padding-top: 8rem;
+          padding-bottom: 2rem;
+      }
+      .hero-title {
+          font-size: 2.75rem;
+      }
+      .glass-card {
+          padding: 2.5rem 1.5rem;
+      }
+      .contact-grid {
+          grid-template-columns: 1fr;
+      }
+      .nav-links {
+          display: none;
+      }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background glowing orbs -->
+<div class="glow-orb orb-gold-1"></div>
+<div class="glow-orb orb-red-1"></div>
+<div class="glow-orb orb-gold-2"></div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">👑</span>
+            <span class="logo-text">THE EARNING EMPIRE</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Back to Home</a>
+            <a href="index.html#pricing" class="nav-cta">Get Ebook</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Header -->
+<section class="legal-hero">
+    <div class="container text-center">
+        <span class="section-tag">POLICIES & AGREEMENTS</span>
+        <h1 class="hero-title"><span class="gold-gradient">LEGAL</span> HUB</h1>
+        <p class="hero-subtitle">Please read our Terms, Privacy Policy, and Refund guidelines carefully before purchasing.</p>
+    </div>
+</section>
+
+<!-- Tabs Segment Control -->
+<div class="legal-tabs-container container">
+    <div class="legal-tabs">
+        <button class="tab-btn active" onclick="show('privacy')">Privacy Policy</button>
+        <button class="tab-btn" onclick="show('terms')">Terms & Conditions</button>
+        <button class="tab-btn" onclick="show('refund')">Refund Policy</button>
+        <button class="tab-btn" onclick="show('contact')">Contact Us</button>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<main class="container">
+    
+    <!-- PRIVACY POLICY -->
+    <div class="page glass-card active" id="privacy">
+      <div class="badge">Legal Document</div>
+      <h1>Privacy Policy</h1>
+      <div class="updated">Last updated: June 2026 &nbsp;·&nbsp; The Earning Empire</div>
+    
+      <div class="section">
+        <p>This Privacy Policy explains how <strong>The Earning Empire</strong> ("we", "us", "our") collects, uses, and protects information when you purchase or interact with our digital product. By completing a purchase, you agree to the practices described in this policy.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>1. Information We Collect</h2>
+        <p>We collect only the minimum information necessary to process your order and deliver your product:</p>
+        <ul>
+          <li><strong>Name</strong> — used to personalise your copy of the ebook where applicable</li>
+          <li><strong>Email address</strong> — used solely to deliver your purchased product</li>
+          <li><strong>UPI transaction reference</strong> — used to verify payment and maintain records</li>
+          <li><strong>WhatsApp number</strong> — only if you contact us directly for support</li>
+        </ul>
+        <p>We do not collect payment card numbers, bank account details, or any financial credentials. All payment processing is handled directly through UPI. We have no access to your banking information at any point.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>2. How We Use Your Information</h2>
+        <p>Your information is used exclusively for the following purposes:</p>
+        <ul>
+          <li>To verify your payment and deliver the purchased digital product</li>
+          <li>To respond to support queries you initiate</li>
+          <li>To maintain basic transaction records as required</li>
+        </ul>
+        <div class="highlight">
+          <p>We do not sell, rent, trade, or share your personal information with any third party for marketing or commercial purposes. Your data is yours.</p>
+        </div>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>3. Data Storage and Retention</h2>
+        <p>Transaction records including name, email, and payment reference are retained for a minimum of 12 months for accounting and dispute resolution purposes. After this period, records may be deleted at our discretion.</p>
+        <p>Records may be stored securely using digital systems, spreadsheets, or cloud-based services solely for order fulfilment and support purposes.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>4. Cookies and Tracking</h2>
+        <p>Our landing page may use basic analytics tools to track page visits and traffic sources. This data is aggregated and anonymous — no personally identifiable information is collected through cookies. We do not use advertising trackers or retargeting pixels.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>5. Third-Party Links</h2>
+        <p>The ebook may contain links to third-party platforms such as Fiverr, Outlier AI, Higgsfield, and others. We have no control over and accept no responsibility for the privacy practices of those platforms. You access them at your own discretion.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>6. Your Rights</h2>
+        <p>You have the right to request deletion of your personal information from our records at any time. To submit a deletion request, contact us at the email address listed on the Contact page. We will process your request within 7 business days.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>7. Changes to This Policy</h2>
+        <p>We reserve the right to update this Privacy Policy at any time. Changes will be reflected on this page with an updated date. Continued use of our product or platform following any update constitutes acceptance of the revised policy.</p>
+      </div>
+    </div>
+    
+    <!-- TERMS & CONDITIONS -->
+    <div class="page glass-card" id="terms">
+      <div class="badge">Legal Document</div>
+      <h1>Terms &amp; Conditions</h1>
+      <div class="updated">Last updated: June 2026 &nbsp;·&nbsp; The Earning Empire</div>
+    
+      <div class="section">
+        <p>These Terms and Conditions ("Terms") govern your purchase and use of <strong>The Earning Empire</strong>, a digital ebook product ("Product") created and distributed by Tejdeep A. ("Creator"). By completing a purchase, you confirm that you have read, understood, and agreed to these Terms in full.</p>
+        <div class="warning">
+          <p>If you do not agree to these Terms, do not proceed with the purchase. Completing payment constitutes legal acceptance of all terms listed below.</p>
+        </div>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>1. Product Description</h2>
+        <p>The Earning Empire is a digital ebook delivered in PDF format. It contains educational and informational content related to online earning methods including freelancing, AI tools, automation, side gig platforms, and social media marketing. The product is based on the personal experience of the Creator and is intended for informational purposes only.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>2. No Guarantee of Earnings</h2>
+        <div class="highlight">
+          <p>The information contained in this product does not guarantee any specific financial outcome. Results described in the ebook reflect the Creator's personal experience and may not be replicable by all readers. Individual results will vary based on skill, effort, market conditions, and other factors outside our control.</p>
+        </div>
+        <p>We make no representation, warranty, or promise — express or implied — that you will earn any specific amount of money as a result of reading or applying the content in this ebook. Any income figures mentioned are illustrative and not guarantees.</p>
+        <p>The Creator is not liable for any financial loss, missed opportunity, or other damage arising from the application of information contained in the product.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>3. Intellectual Property</h2>
+        <p>All content within The Earning Empire — including but not limited to text, structure, design, data, and original concepts — is the intellectual property of the Creator and is protected under applicable copyright law.</p>
+        <p>Upon purchase, you are granted a <strong>personal, non-transferable, non-exclusive licence</strong> to read and use the content for your own personal, non-commercial purposes. You may not:</p>
+        <ul>
+          <li>Reproduce, copy, or duplicate any portion of the ebook in any medium</li>
+          <li>Distribute, share, resell, or sublicense the ebook to any third party</li>
+          <li>Upload the ebook to any platform, group, or file-sharing service</li>
+          <li>Claim authorship or present the content as your own work</li>
+          <li>Use the content to create a competing product without written consent</li>
+        </ul>
+        <p>Violation of these intellectual property terms may result in legal action under applicable Indian and international copyright law.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>4. Digital Product Delivery</h2>
+        <p>Upon confirmed payment, the product will be delivered to you via the contact method specified at the time of purchase (email or WhatsApp). Delivery is typically immediate after successful payment. In rare cases, delivery may take up to <strong>24 hours</strong> due to technical issues. In the event of a delay, contact us at the address on the Contact page.</p>
+        <p>It is your responsibility to provide accurate contact information at the time of purchase. The Creator is not liable for non-delivery resulting from incorrect information provided by the buyer.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>5. Affiliate Programme</h2>
+        <p>Participants in our affiliate programme agree to promote The Earning Empire honestly and accurately. Affiliates may not make false earnings claims, misrepresent the product, or engage in spam. Commission payments are made based on verified sales tracked by unique affiliate codes. The Creator reserves the right to revoke affiliate status and withhold commissions in cases of fraudulent or unethical promotion.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>6. Limitation of Liability</h2>
+        <p>To the fullest extent permitted by law, the Creator shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your purchase or use of this product. Our total liability in any circumstance shall not exceed the amount paid for the product (₹120).</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>7. Governing Law</h2>
+        <p>These Terms are governed by and construed in accordance with the laws of India. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts of Hyderabad, Telangana.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>8. Modifications</h2>
+        <p>The Creator reserves the right to update these Terms at any time. Updated Terms will be posted on this page with a revised date. Your continued access to the product following any change constitutes acceptance of the updated Terms.</p>
+      </div>
+    </div>
+    
+    <!-- REFUND POLICY -->
+    <div class="page glass-card" id="refund">
+      <div class="badge">Legal Document</div>
+      <h1>Refund Policy</h1>
+      <div class="updated">Last updated: June 2026 &nbsp;·&nbsp; The Earning Empire</div>
+    
+      <div class="section">
+        <p>Please read this Refund Policy carefully before completing your purchase of <strong>The Earning Empire</strong>. By proceeding with payment, you confirm that you have reviewed and accepted the terms below.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>1. No Refund Policy — Digital Products</h2>
+        <div class="highlight">
+          <p>Due to the digital and immediately accessible nature of this product, all sales are final. We do not offer refunds, exchanges, or credits once the ebook has been delivered to your email or WhatsApp.</p>
+        </div>
+        <p>This policy exists because digital products, unlike physical goods, cannot be "returned" — once delivered, the content has been accessed and cannot be retrieved by the Creator. This is standard practice for digital goods under Indian consumer protection guidelines for intangible products.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>2. Exceptions — When We Will Issue a Refund</h2>
+        <p>Notwithstanding the above, we will consider a refund in the following limited circumstances:</p>
+        <ul>
+          <li><strong>Non-delivery</strong> — You paid successfully but did not receive the ebook within 24 hours and contacted us within 48 hours of payment</li>
+          <li><strong>Duplicate payment</strong> — You were charged twice for the same order due to a technical error</li>
+          <li><strong>Fundamentally defective product</strong> — The PDF file is corrupted, unreadable, or substantially incomplete upon delivery</li>
+        </ul>
+        <p>In all valid refund cases, the full amount of ₹120 will be returned to the original UPI account within <strong>5–7 business days</strong> of approval.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>3. What Does Not Qualify for a Refund</h2>
+        <p>The following circumstances do not qualify for a refund under any condition:</p>
+        <ul>
+          <li>You changed your mind after purchase</li>
+          <li>You did not read or apply the content and did not earn money</li>
+          <li>You found similar content available elsewhere</li>
+          <li>The content did not meet your personal expectations</li>
+          <li>You purchased the product on behalf of someone else without their consent</li>
+          <li>You shared the ebook with others in violation of our Terms and now wish to return it</li>
+        </ul>
+        <div class="warning">
+          <p>We encourage customers to contact us before initiating a dispute so that we can attempt to resolve the issue quickly. Disputes raised without prior contact may affect eligibility for future purchases.</p>
+        </div>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>4. How to Request a Refund</h2>
+        <p>To request a refund under the valid exceptions listed above, contact us at our official email address (listed on the Contact page) with the following information:</p>
+        <ul>
+          <li>Your full name</li>
+          <li>UPI transaction ID or screenshot of payment</li>
+          <li>Date and time of purchase</li>
+          <li>Reason for refund request</li>
+        </ul>
+        <p>Refund requests must be submitted within <strong>48 hours</strong> of your purchase date. Requests submitted after this window will not be considered under any circumstance.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>5. Governing Principle</h2>
+        <p>We believe in honest, fair dealings. If you have a genuine problem with your purchase, contact us first. We will always attempt to resolve legitimate issues in good faith before any formal dispute process becomes necessary.</p>
+      </div>
+    </div>
+    
+    <!-- CONTACT -->
+    <div class="page glass-card" id="contact">
+      <div class="badge">Get In Touch</div>
+      <h1>Contact Us</h1>
+      <div class="updated">We typically respond within 24 hours &nbsp;·&nbsp; The Earning Empire</div>
+    
+      <div class="section">
+        <p>For all queries related to your purchase, product delivery, affiliate programme, or legal matters — reach out through the channels below. Please include your transaction reference in all payment-related queries.</p>
+      </div>
+    
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:tejdeep0707@gmail.com">tejdeep0707@gmail.com</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">WhatsApp</div>
+          <div class="value"><a href="https://wa.me/918309796992" target="_blank">+91 83097 96992</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Instagram</div>
+          <div class="value"><a href="https://instagram.com/tejzzz___7?igsh=MTl1d3N0cm51c2Fqcw==" target="_blank">@tejzzz__7</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="label">Response Time</div>
+          <div class="value">Within 24 hours</div>
+        </div>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>For Legal Notices</h2>
+        <p>All formal legal correspondence including copyright infringement notices, DMCA takedown requests, and dispute communications must be sent via email with the subject line: <strong>LEGAL NOTICE — The Earning Empire</strong></p>
+        <p>Notices sent without this subject line may not be processed within standard timelines.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>For Affiliates</h2>
+        <p>If you are interested in joining the affiliate programme or have questions about commission tracking and payouts, contact us via WhatsApp with the subject line: <strong>AFFILIATE — [Your Name]</strong></p>
+        <p>We will respond with your unique affiliate code and programme details within 48 hours.</p>
+      </div>
+    
+      <hr class="divider">
+    
+      <div class="section">
+        <h2>Business Details</h2>
+        <p><strong>Product:</strong> The Earning Empire — Digital Ebook<br>
+        <strong>Creator:</strong> Tejdeep A.<br>
+        <strong>Location:</strong> Hyderabad, Telangana, India<br>
+        <strong>Jurisdiction:</strong> Indian Law — Courts of Hyderabad</p>
+      </div>
+    </div>
+</main>
+
+<script>
+function show(id) {
+  // Hide all content pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  
+  // Show selected page
+  const targetPage = document.getElementById(id);
+  if (targetPage) {
+    targetPage.classList.add('active');
+  }
+
+  // Deactivate all tab buttons
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  // Find the button associated with this page id and activate it
+  const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => {
+    const onclickStr = btn.getAttribute('onclick') || '';
+    return onclickStr.includes(`'${id}'`) || onclickStr.includes(`"${id}"`);
+  });
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
+
+  // Scroll to top of content smoothly
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+  
+  // Update browser URL hash without page reload
+  if (window.location.hash !== '#' + id) {
+    history.pushState(null, null, '#' + id);
+  }
+}
+
+// Router function based on URL hash
+function routeByHash() {
+  const hash = window.location.hash.replace('#', '');
+  const validTabs = ['privacy', 'terms', 'refund', 'contact'];
+  if (hash && validTabs.includes(hash)) {
+    show(hash);
+  } else {
+    // Default fallback tab
+    show('privacy');
+  }
+}
+
+// Attach routing lifecycle listeners
+window.addEventListener('DOMContentLoaded', routeByHash);
+window.addEventListener('hashchange', routeByHash);
+</script>
+</body>
+</html>
