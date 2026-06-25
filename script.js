@@ -97,12 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkoutModal = document.getElementById('checkoutModal');
     const closeModal = document.getElementById('closeModal');
     
-    const paymentMethods = document.querySelectorAll('.payment-method-item');
-    const upiContainer = document.getElementById('upiContainer');
-    const cardContainer = document.getElementById('cardContainer');
+    // --- UPI Checkout Elements ---
+    const copyUpiBtn = document.getElementById('copyUpiBtn');
+    const upiIdText = document.getElementById('upiIdText');
+    const uploadArea = document.getElementById('uploadArea');
+    const screenshotUploadInput = document.getElementById('screenshotUploadInput');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const uploadProgressContainer = document.getElementById('uploadProgressContainer');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const progressRatio = document.getElementById('progressRatio');
+    const progressFilename = document.getElementById('progressFilename');
+    const uploadSuccessContainer = document.getElementById('uploadSuccessContainer');
+    const successFilenameText = document.getElementById('successFilenameText');
+    const removeFileBtn = document.getElementById('removeFileBtn');
     const modalPayButton = document.getElementById('modalPayButton');
-    const modalPaySpan = modalPayButton ? modalPayButton.querySelector('span') : null;
-    
+
     const successModal = document.getElementById('successModal');
     const closeSuccess = document.getElementById('closeSuccess');
     const downloadBtn = document.getElementById('downloadBtn');
@@ -124,52 +133,144 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal.addEventListener('click', () => {
             checkoutModal.classList.remove('active');
             document.body.style.overflow = '';
+            resetUploader();
         });
     }
 
-    // Payment Method Selection Logic
-    if (paymentMethods.length > 0) {
-        paymentMethods.forEach(method => {
-            method.addEventListener('click', () => {
-                // Remove active classes
-                paymentMethods.forEach(m => m.classList.remove('active-method'));
-                method.classList.add('active-method');
+    // 1. Copy UPI ID Feature
+    if (copyUpiBtn && upiIdText) {
+        copyUpiBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const upiId = upiIdText.textContent.trim();
+            navigator.clipboard.writeText(upiId).then(() => {
+                const btnText = copyUpiBtn.querySelector('.copy-btn-text');
+                const originalText = btnText.textContent;
+                btnText.textContent = 'Copied!';
+                copyUpiBtn.style.background = 'rgba(46, 204, 113, 0.1)';
+                copyUpiBtn.style.borderColor = '#2ecc71';
+                copyUpiBtn.style.color = '#2ecc71';
 
-                const selected = method.getAttribute('data-method');
-                if (selected === 'upi') {
-                    if (upiContainer) upiContainer.classList.remove('hidden');
-                    if (cardContainer) cardContainer.classList.add('hidden');
-                } else if (selected === 'card') {
-                    if (upiContainer) upiContainer.classList.add('hidden');
-                    if (cardContainer) cardContainer.classList.remove('hidden');
-                } else {
-                    // Netbanking or others - hide both inputs
-                    if (upiContainer) upiContainer.classList.add('hidden');
-                    if (cardContainer) cardContainer.classList.add('hidden');
-                }
+                setTimeout(() => {
+                    btnText.textContent = originalText;
+                    copyUpiBtn.style.background = '';
+                    copyUpiBtn.style.borderColor = '';
+                    copyUpiBtn.style.color = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy UPI ID: ', err);
             });
         });
     }
 
-    // Handle Payment Submission Mock
-    if (modalPayButton && modalPaySpan) {
+    // 2. Click & Drag/Drop Upload Trigger
+    if (uploadArea && screenshotUploadInput) {
+        uploadArea.addEventListener('click', () => {
+            // Only trigger if we are not currently uploading or successfully uploaded
+            if (uploadProgressContainer.classList.contains('hidden') && 
+                uploadSuccessContainer.classList.contains('hidden')) {
+                screenshotUploadInput.click();
+            }
+        });
+
+        // Drag and Drop event listeners
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.add('dragover');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                uploadArea.classList.remove('dragover');
+            }, false);
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            if (files.length > 0 && files[0].type.startsWith('image/')) {
+                handleFileSelection(files[0]);
+            }
+        });
+
+        screenshotUploadInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelection(e.target.files[0]);
+            }
+        });
+    }
+
+    // 3. Handle File Selection & Mock Upload Progress
+    function handleFileSelection(file) {
+        if (!file) return;
+
+        // Reset inputs
+        if (uploadPlaceholder) uploadPlaceholder.classList.add('hidden');
+        if (uploadProgressContainer) uploadProgressContainer.classList.remove('hidden');
+        if (uploadSuccessContainer) uploadSuccessContainer.classList.add('hidden');
+        
+        if (progressFilename) progressFilename.textContent = file.name;
+        if (progressBarFill) progressBarFill.style.width = '0%';
+        if (progressRatio) progressRatio.textContent = '0%';
+        
+        let progress = 0;
+        const uploadInterval = setInterval(() => {
+            progress += Math.floor(Math.random() * 15) + 8;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(uploadInterval);
+                
+                // Show Success
+                setTimeout(() => {
+                    if (uploadProgressContainer) uploadProgressContainer.classList.add('hidden');
+                    if (uploadSuccessContainer) uploadSuccessContainer.classList.remove('hidden');
+                    if (successFilenameText) successFilenameText.textContent = file.name;
+                    
+                    // Enable "I've Paid" redirect button
+                    if (modalPayButton) {
+                        modalPayButton.disabled = false;
+                    }
+                }, 200);
+            }
+            if (progressBarFill) progressBarFill.style.width = progress + '%';
+            if (progressRatio) progressRatio.textContent = progress + '%';
+        }, 80);
+    }
+
+    // 4. Remove Uploaded File
+    if (removeFileBtn) {
+        removeFileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resetUploader();
+        });
+    }
+
+    function resetUploader() {
+        if (screenshotUploadInput) screenshotUploadInput.value = '';
+        if (uploadPlaceholder) uploadPlaceholder.classList.remove('hidden');
+        if (uploadProgressContainer) uploadProgressContainer.classList.add('hidden');
+        if (uploadSuccessContainer) uploadSuccessContainer.classList.add('hidden');
+        if (modalPayButton) modalPayButton.disabled = true;
+    }
+
+    // 5. Handle Redirect on "I've Paid" Click
+    if (modalPayButton) {
         modalPayButton.addEventListener('click', () => {
-            const originalText = modalPaySpan.textContent;
-            modalPaySpan.textContent = 'Processing Securely...';
-            modalPayButton.style.opacity = '0.7';
-            modalPayButton.disabled = true;
-
-            // Simulate Razorpay communication delay (1.8s)
-            setTimeout(() => {
-                // Reset checkout button state
-                modalPaySpan.textContent = originalText;
-                modalPayButton.style.opacity = '';
-                modalPayButton.disabled = false;
-
-                // Close checkout modal, Open success modal
-                if (checkoutModal) checkoutModal.classList.remove('active');
-                if (successModal) successModal.classList.add('active');
-            }, 1800);
+            // Open Google Form in a new tab
+            window.open('https://forms.gle/4xU5vBmRSD9Tufr38', '_blank');
+            
+            // Close the checkout modal automatically after redirect
+            if (checkoutModal) {
+                checkoutModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // Reset the uploader state
+            resetUploader();
         });
     }
 

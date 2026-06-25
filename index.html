@@ -536,64 +536,79 @@
                 </div>
                 <div class="payment-amount">₹120.00</div>
             </div>
-            <div class="razorpay-body">
-                <div class="payment-methods-title">Select Payment Method</div>
+            <div class="razorpay-body payment-modal-body">
+                <!-- Step 1: Scan & Pay -->
+                <div class="payment-step-header">
+                    <span class="step-badge">STEP 1</span>
+                    <span class="step-title">Scan QR or Pay UPI ID</span>
+                </div>
                 
-                <div class="payment-methods-list">
-                    <div class="payment-method-item active-method" data-method="upi">
-                        <span class="method-icon">⚡</span>
-                        <div class="method-details">
-                            <div class="method-name">UPI / Google Pay / PhonePe</div>
-                            <div class="method-sub">Pay instantly using UPI app</div>
-                        </div>
-                    </div>
-                    <div class="payment-method-item" data-method="card">
-                        <span class="method-icon">💳</span>
-                        <div class="method-details">
-                            <div class="method-name">Card (Visa, Mastercard, RuPay)</div>
-                            <div class="method-sub">Credit or debit card</div>
-                        </div>
-                    </div>
-                    <div class="payment-method-item" data-method="netbanking">
-                        <span class="method-icon">🏦</span>
-                        <div class="method-details">
-                            <div class="method-name">Netbanking</div>
-                            <div class="method-sub">All Indian banks available</div>
-                        </div>
+                <div class="qr-code-wrapper">
+                    <!-- Dynamic QR Code pointing to the UPI string -->
+                    <img id="paymentQrImage" class="payment-qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=8309796992@ibl%26pn=The%20Earning%20Empire%26am=120%26cu=INR%26tn=Ebook%20Purchase" alt="Payment QR Code">
+                    <div class="qr-hint">Scan with any UPI app (GPay, PhonePe, Paytm, etc.)</div>
+                </div>
+                
+                <div class="upi-copy-container">
+                    <div class="upi-label">UPI ID</div>
+                    <div class="upi-value-wrapper">
+                        <span class="upi-id-text" id="upiIdText">8309796992@ibl</span>
+                        <button class="copy-upi-btn" id="copyUpiBtn" type="button" aria-label="Copy UPI ID">
+                            <span class="copy-icon-svg">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </span>
+                            <span class="copy-btn-text">Copy</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="upi-input-container" id="upiContainer">
-                    <label for="upiId">Enter UPI ID</label>
-                    <input type="text" id="upiId" placeholder="username@upi" class="form-input">
-                    <span class="upi-hint">Example: dynamic@okaxis, user@paytm</span>
+                <!-- Step 2: Upload Screenshot -->
+                <div class="payment-step-header">
+                    <span class="step-badge">STEP 2</span>
+                    <span class="step-title">Upload Payment Screenshot</span>
                 </div>
 
-                <div class="card-input-container hidden" id="cardContainer">
-                    <div class="form-row">
-                        <div class="form-group full-width">
-                            <label for="cardNumber">Card Number</label>
-                            <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" class="form-input">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="screenshotUploadInput" accept="image/*" class="file-input-hidden" style="display: none;">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <div class="upload-icon-pulse">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
                         </div>
+                        <p class="upload-main-text">Click or drag screenshot here</p>
+                        <p class="upload-sub-text">PNG, JPG or JPEG (Max 10MB)</p>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="cardExpiry">Expiry (MM/YY)</label>
-                            <input type="text" id="cardExpiry" placeholder="12/28" class="form-input">
+                    
+                    <div class="upload-progress-container hidden" id="uploadProgressContainer">
+                        <div class="progress-info">
+                            <span class="progress-filename" id="progressFilename">file.png</span>
+                            <span class="progress-ratio" id="progressRatio">0%</span>
                         </div>
-                        <div class="form-group">
-                            <label for="cardCvv">CVV</label>
-                            <input type="password" id="cardCvv" placeholder="•••" class="form-input" maxlength="3">
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progressBarFill"></div>
                         </div>
+                        <span class="uploading-text">Simulating secure verification upload...</span>
+                    </div>
+
+                    <div class="upload-success-container hidden" id="uploadSuccessContainer">
+                        <div class="success-icon-checkmark">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <div class="success-details">
+                            <span class="success-title">Screenshot Selected!</span>
+                            <span class="success-filename-text" id="successFilenameText">screenshot.png</span>
+                        </div>
+                        <button class="remove-file-btn" id="removeFileBtn" type="button" aria-label="Remove uploaded file">×</button>
                     </div>
                 </div>
 
-                <button class="btn btn-primary btn-full razorpay-pay-btn" id="modalPayButton">
-                    <span>Pay ₹120</span>
+                <!-- Step 3: Action Button -->
+                <button class="btn btn-primary btn-full payment-submit-btn" id="modalPayButton" disabled>
+                    <span>I've Paid — Continue to Form</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
             </div>
-            <div class="razorpay-footer">
-                <span class="security-text">🔒 PCI-DSS Compliant • Razorpay Secure</span>
+            <div class="razorpay-footer payment-modal-footer">
+                <span class="security-text">🔒 256-bit Encrypted • Direct Verification</span>
                 <button class="close-modal-btn" id="closeModal">Cancel</button>
             </div>
         </div>

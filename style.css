@@ -1446,145 +1446,308 @@ th.empire-col {
     color: var(--text-primary);
 }
 
-.razorpay-body {
-    padding: 2rem;
+.payment-modal-body {
+    padding: 1.75rem 2rem;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 175, 55, 0.3) rgba(0, 0, 0, 0.2);
 }
 
-.payment-methods-title {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
+/* Custom scrollbar for payment body */
+.payment-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+.payment-modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+.payment-modal-body::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 3px;
 }
 
-.payment-methods-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-}
-
-.payment-method-item {
+.payment-step-header {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
-    cursor: pointer;
-    background: rgba(255,255,255,0.01);
-    transition: var(--transition-fast);
+    gap: 0.75rem;
+    margin: 1.5rem 0 1rem 0;
 }
 
-.payment-method-item:hover {
-    border-color: rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.03);
+.payment-step-header:first-of-type {
+    margin-top: 0;
 }
 
-.payment-method-item.active-method {
-    border-color: var(--gold-primary);
-    background: rgba(212, 175, 55, 0.03);
+.step-badge {
+    background: var(--gold-gradient);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
 }
 
-.method-icon {
-    font-size: 1.5rem;
-}
-
-.method-name {
-    font-size: 0.9rem;
+.step-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--text-primary);
 }
 
-.method-sub {
+.qr-code-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.payment-qr-code {
+    width: 180px;
+    height: 180px;
+    border-radius: 8px;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.payment-qr-code:hover {
+    transform: scale(1.02);
+}
+
+.qr-hint {
     font-size: 0.75rem;
     color: var(--text-muted);
 }
 
-.upi-input-container, 
-.card-input-container {
-    background: rgba(0,0,0,0.2);
-    border: 1px solid rgba(255,255,255,0.04);
+.upi-copy-container {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 8px;
-    padding: 1.25rem;
-    margin-bottom: 2rem;
-    transition: var(--transition-smooth);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
 }
 
-.upi-input-container.hidden, 
-.card-input-container.hidden {
-    display: none;
-}
-
-label {
-    display: block;
-    font-size: 0.75rem;
+.upi-label {
+    font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.upi-value-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.upi-id-text {
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    font-weight: bold;
+}
+
+.copy-upi-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--gold-light);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+}
+
+.copy-upi-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-primary);
+    transform: translateY(-1px);
+}
+
+.copy-upi-btn:active {
+    transform: translateY(0);
+}
+
+/* Upload Area Styles */
+.upload-area {
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-bottom: 2rem;
+}
+
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.02);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+.upload-icon-pulse {
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.upload-area:hover .upload-icon-pulse {
+    transform: translateY(-3px);
+    color: var(--gold-light);
+}
+
+.upload-main-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.upload-sub-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Progress bar container */
+.upload-progress-container {
+    padding: 0.5rem 0;
+    text-align: left;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
     margin-bottom: 0.5rem;
 }
 
-.form-input {
-    width: 100%;
-    background: #20222f;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    transition: var(--transition-fast);
+.progress-filename {
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
 }
 
-.form-input:focus {
-    outline: none;
-    border-color: var(--gold-primary);
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+.progress-ratio {
+    color: var(--gold-light);
+    font-weight: 700;
 }
 
-.upi-hint {
+.progress-bar-track {
+    background: rgba(255, 255, 255, 0.05);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill {
+    background: var(--gold-gradient);
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+.uploading-text {
     font-size: 0.7rem;
     color: var(--text-muted);
-    margin-top: 0.5rem;
+    font-style: italic;
     display: block;
 }
 
-.form-row {
+/* Success upload state */
+.upload-success-container {
     display: flex;
+    align-items: center;
     gap: 1rem;
-    margin-bottom: 1rem;
+    background: rgba(46, 204, 113, 0.05);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    text-align: left;
 }
 
-.form-row:last-child {
-    margin-bottom: 0;
+.success-icon-checkmark {
+    width: 32px;
+    height: 32px;
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.form-group {
-    flex: 1;
+.success-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
-.form-group.full-width {
-    flex: 0 0 100%;
-}
-
-.razorpay-pay-btn {
-    border: none;
-    background: #000;
-    color: #fff;
+.success-title {
+    font-size: 0.85rem;
     font-weight: 700;
+    color: #2ecc71;
+}
+
+.success-filename-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-file-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    padding: 0 0.5rem;
+    line-height: 1;
+    transition: color 0.2s ease;
 }
 
-.razorpay-pay-btn:hover {
-    background: #111;
+.remove-file-btn:hover {
+    color: var(--red-light);
 }
 
-.razorpay-footer {
+.payment-submit-btn {
+    margin-top: 1rem;
+}
+
+.payment-submit-btn:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    color: rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.payment-modal-footer {
     background: #0f1016;
-    padding: 1rem 2rem;
+    padding: 1.25rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
