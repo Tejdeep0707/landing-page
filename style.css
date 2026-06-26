@@ -1834,3 +1834,80 @@ th.empire-col {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* --- Visual Upgrades & Aesthetics --- */
+
+/* 1. Tactile Noise Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    content: '';
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 2. Grid Background Patterns */
+.hero-section::before,
+.final-cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 3. Radial Hover Glows (Desktop only) */
+@media (hover: hover) {
+    .glass-card {
+        transition: border-color 0.3s ease, background 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card.interactive-glow {
+        position: relative;
+        background: radial-gradient(
+            600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+            rgba(212, 175, 55, 0.035),
+            transparent 45%
+        ), rgba(255, 255, 255, 0.015);
+        border-color: transparent !important; /* Managed by pseudo border */
+    }
+    
+    .glass-card.interactive-glow::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: radial-gradient(
+            220px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+            rgba(212, 175, 55, 0.25),
+            rgba(255, 255, 255, 0.05) 45%,
+            transparent 100%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+    }
+}

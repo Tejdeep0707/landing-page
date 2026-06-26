@@ -257,16 +257,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (modalPayButton) modalPayButton.disabled = true;
     }
 
-    // 5. Handle Redirect on "I've Paid" Click
+    // 5. Handle Redirect on "I've Paid" Click & Open Download Success Modal
     if (modalPayButton) {
         modalPayButton.addEventListener('click', () => {
             // Open Google Form in a new tab
             window.open('https://forms.gle/4xU5vBmRSD9Tufr38', '_blank');
             
-            // Close the checkout modal automatically after redirect
+            // Close the checkout modal automatically
             if (checkoutModal) {
                 checkoutModal.classList.remove('active');
-                document.body.style.overflow = '';
+            }
+            
+            // Open Success Modal so they can download the PDF
+            if (successModal) {
+                successModal.classList.add('active');
             }
             
             // Reset the uploader state
@@ -323,4 +327,28 @@ document.addEventListener('DOMContentLoaded', () => {
             step.style.transform = 'none';
         });
     });
+
+    // --- 6. Isolated Mouse Tracking for Radial Glow Cards ---
+    try {
+        const glowCards = document.querySelectorAll('.glass-card');
+        
+        // Only run on desktop/hover-capable devices
+        if (glowCards.length > 0 && window.matchMedia('(hover: hover)').matches) {
+            glowCards.forEach(card => {
+                card.classList.add('interactive-glow');
+                
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        }
+    } catch (error) {
+        // Fail silently so it never affects checkout or page stability
+        console.warn('Glow hover cards initialization failed:', error);
+    }
 });
